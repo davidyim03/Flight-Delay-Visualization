@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Flight Delay Explorer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>2024 Flight Delay Explorer</h1>
+    <div id="selection-bar">
+      <label>
+        Airline:
+        <div id="airline-select" class="airline-checkbox-group"></div>
+        <select id="airline-select">
+          <option value="ALL">All</option>
+        </select>
+      </label>
+      <label>
+        Origin:
+        <select id="origin-select">
+          <option value="ALL">All</option>
+        </select>
+      </label>
+    </div>
+    <div id="delay-range-bar">
+      <span class="delay-range-label">Arrival delay range (min):</span>
+      <div class="delay-range-sliders">
+        <label>
+          Min
+          <input type="range" id="delay-min-slider">
+          <span id="delay-min-label"></span>
+        </label>
+        <label>
+          Max
+          <input type="range" id="delay-max-slider">
+          <span id="delay-max-label"></span>
+        </label>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="row-1">
+      <div id="kpi-card">
+        <h2>Summary</h2>
+        <div class="kpi-item">
+          <span class="kpi-label">Flights:</span>
+          <span class="kpi-value" id="kpi-flights">–</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-label">Avg Arrival Delay:</span>
+          <span class="kpi-value" id="kpi-avg-delay">–</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-label">Delay ≥ 15 min:</span>
+          <span class="kpi-value" id="kpi-delay-rate">–</span>
+        </div>
+        <div class="kpi-item">
+          <span class="kpi-label">Cancelled/Diverted:</span>
+          <span class="kpi-value" id="kpi-cancel-rate">–</span>
+        </div>
+      </div>
+
+      <div id="density-container" class="chart-container">
+        <h2>Density Plot of Arrival Time Delays</h2>
+        <svg id="delay-density" width="700" height="360"></svg>
+      </div>
+    </section>
+
+    <section id="row-2">
+      <div class="chart-container chart-airline">
+        <h2>Average Arrival Delay by Airline</h2>
+        <svg id="airline-bar-chart" width="900" height="320"></svg>
+      </div>
+    </section>
+
+    <section id="row-3">
+        <div class="chart-container chart-map">
+          <h2>Map of Origin Airports - Click on Airport to See Routes</h2>
+          <svg id="us-map" height="1200"></svg>
+        </div>
+    </section>
+      
+  </main>
+
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script src="https://unpkg.com/topojson-client@3"></script>
+  <script src="main.js"></script>
+</body>
+</html>
